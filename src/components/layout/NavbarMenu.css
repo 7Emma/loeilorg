@@ -1,0 +1,273 @@
+/* ============================================================
+   MÉGA-MENU ÉDITORIAL LUXE — ALIGNÉ SUR LA LARGEUR DU HEADER
+   ============================================================ */
+.prestations-btn[aria-expanded="false"] .prestations-chevron {
+  transform: rotate(0deg);
+}
+
+.edmenu {
+  position: fixed;
+  top: 82px;
+  left: 0;
+  right: 0;
+  z-index: 105;
+  background: #fbf8f3;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 24px 54px rgba(31, 18, 11, 0.18);
+  overflow: hidden;
+  animation: edmenuDrop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edmenu-panels {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2.7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.edmenu-panel {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 28px;
+  padding: 28px 32px;
+  align-items: stretch;
+}
+.edmenu-panel:first-child {
+  padding-left: 0;
+}
+.edmenu-panel:last-child {
+  padding-right: 0;
+}
+.edmenu-panel + .edmenu-panel {
+  border-left: 1px solid var(--line);
+}
+
+/* Grande photo éditoriale qui change au survol des prestations */
+.edmenu-visual {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 288px;
+  background: var(--brown-dark);
+  border: 1px solid rgba(230, 218, 201, 0.7);
+}
+.edmenu-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.edmenu-panel:hover .edmenu-visual img {
+  transform: scale(1.03);
+}
+.edmenu-visual-tag {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(27, 14, 8, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(230, 184, 136, 0.32);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edmenu-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.edmenu-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.edmenu-content h4 {
+  font: 600 26px/1.08 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--brown);
+  margin-bottom: 6px;
+}
+.edmenu-lead {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* Liste de prestations avec fines pastilles icônes champagne */
+.edmenu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+.edmenu-list.is-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.edmenu-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px 8px 5px 4px;
+  border-radius: 12px;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+.edmenu-item:hover {
+  background: var(--cream-2);
+  color: var(--orange);
+  transform: translateX(2px);
+}
+
+.edmenu-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cream-2);
+  border: 1px solid var(--line);
+  color: var(--brown);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+.edmenu-item:hover .edmenu-ico {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+.edmenu-panel-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--orange);
+  width: fit-content;
+  transition:
+    gap 0.18s ease,
+    color 0.18s ease;
+}
+.edmenu-panel-link:hover {
+  gap: 10px;
+  color: var(--brown);
+}
+
+@keyframes edmenuDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pied du méga-menu pleine largeur */
+.edmenu-foot {
+  background: var(--cream-2);
+  border-top: 1px solid var(--line);
+}
+.edmenu-foot-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 13px 2.7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.edmenu-all-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brown);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    color 0.18s ease,
+    gap 0.18s ease;
+}
+.edmenu-all-link:hover {
+  color: var(--orange);
+  gap: 9px;
+}
+
+.edmenu-foot-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.edmenu-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 100px;
+  background: var(--brown);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.18s ease;
+}
+.edmenu-wa-btn:hover {
+  background: var(--orange);
+}
+
+@media (max-width: 1180px) {
+  .edmenu-panel {
+    grid-template-columns: 152px 1fr;
+    gap: 18px;
+    padding: 22px 20px;
+  }
+  .edmenu-content h4 {
+    font-size: 22px;
+  }
+  .edmenu-item {
+    font-size: 12.5px;
+    gap: 8px;
+  }
+  .edmenu-ico {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 900px) {
+  .edmenu {
+    display: none;
+  }
+}

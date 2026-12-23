@@ -1,0 +1,354 @@
+/* ============================================================
+   EDITORIAL HERO — SIGNATURE SCULPTÉE & COURBE DORÉE L'ŒIL ORG
+   ============================================================ */
+.ed-hero-shell {
+  position: relative;
+  background: var(--cream);
+}
+
+.ed-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Variante Sculptée Sombre (Agence, Réalisations, Prestations) ── */
+.ed-hero-sculpted {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  background: #1b0e08;
+}
+.ed-hero-shell.has-pillars .ed-hero-sculpted {
+  min-height: 510px;
+  padding-bottom: 36px;
+}
+
+.ed-hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ed-hero-sculpted.is-framed-right .ed-hero-media {
+  left: 34%;
+}
+.ed-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-pos, center 25%);
+}
+
+/* Voile chocolat sculpté laissant respirer l'image à droite */
+.ed-hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      100deg,
+      rgba(22, 11, 6, 0.92) 0%,
+      rgba(27, 14, 8, 0.78) 38%,
+      rgba(27, 14, 8, 0.24) 68%,
+      rgba(27, 14, 8, 0.14) 100%
+    ),
+    linear-gradient(to top, rgba(22, 11, 6, 0.45) 0%, transparent 32%);
+}
+.ed-hero-sculpted.is-framed-right .ed-hero-veil {
+  background:
+    radial-gradient(
+      ellipse 64% 130% at 14% 50%,
+      #221109 0%,
+      #1d0f08 62%,
+      rgba(29, 15, 8, 0.88) 76%,
+      rgba(29, 15, 8, 0.24) 92%,
+      transparent 100%
+    ),
+    linear-gradient(to top, rgba(22, 11, 6, 0.55) 0%, transparent 26%);
+}
+
+/* Courbe soyeuse dorée */
+.ed-hero-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ed-hero-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 76px 32px 104px;
+}
+.ed-hero-copy {
+  max-width: 580px;
+}
+
+.ed-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.ed-kicker-row .kicker {
+  color: var(--gold);
+  margin: 0;
+  white-space: nowrap;
+}
+.ed-kicker-line {
+  height: 1px;
+  width: 72px;
+  background: linear-gradient(90deg, rgba(226, 124, 40, 0.78), transparent);
+}
+.ed-kicker-line-rev {
+  background: linear-gradient(270deg, rgba(226, 124, 40, 0.6), transparent);
+}
+
+.ed-hero-copy h1 {
+  font: 500 clamp(44px, 5.2vw, 68px)/0.98 var(--serif);
+  letter-spacing: -0.025em;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.ed-hero-copy h1 em {
+  color: var(--orange-2);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.ed-hero-italic-lead {
+  font: italic 400 clamp(19px, 2vw, 24px)/1.35 var(--serif);
+  color: #f3c496;
+  margin-bottom: 10px;
+}
+.ed-hero-desc {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: rgba(247, 239, 231, 0.88);
+  max-width: 500px;
+}
+
+.ed-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.ed-hero-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.22s ease;
+}
+.ed-hero-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.ed-hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.ed-scroll-mouse {
+  width: 16px;
+  height: 24px;
+  border-radius: 10px;
+  border: 1.4px solid rgba(255, 255, 255, 0.55);
+  position: relative;
+}
+.ed-scroll-mouse::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+
+/* Onde crème douce en pied de Hero */
+.ed-hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 68px;
+  z-index: 4;
+  display: block;
+  pointer-events: none;
+}
+
+/* Barre flottante des 4 atouts (page Agence / La Maison) */
+.ed-hero-pillars-wrap {
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  margin: -42px auto 0;
+  padding: 0 32px;
+}
+.ed-hero-pillars {
+  background: #fbf8f3;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 18px 44px rgba(31, 18, 11, 0.1);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 20px 10px;
+}
+.ed-pillar-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 24px;
+  border-right: 1px solid var(--line);
+}
+.ed-pillar-item:last-child {
+  border-right: 0;
+}
+.ed-pillar-ico {
+  color: var(--orange);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.ed-pillar-item p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--brown);
+}
+.ed-pillar-item strong {
+  font-weight: 700;
+}
+
+/* ── Variante Douce & Lumineuse (Institut de Beauté, Prendre RDV) ── */
+.ed-hero-light {
+  background: linear-gradient(180deg, #f4ece1 0%, var(--cream) 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 78px 32px 66px;
+}
+.ed-hero-arc-light {
+  opacity: 0.9;
+}
+.ed-hero-light-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+.ed-kicker-row-light {
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.ed-kicker-row-light .kicker {
+  color: var(--orange);
+}
+.ed-kicker-row-light .ed-kicker-line {
+  width: 48px;
+}
+.ed-hero-light-inner h1 {
+  font: 600 clamp(42px, 5vw, 62px)/0.98 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--brown);
+  margin-bottom: 16px;
+}
+.ed-hero-light-inner h1 em {
+  color: var(--orange);
+  font-style: italic;
+  font-weight: 400;
+}
+.ed-hero-light-inner p {
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .ed-hero-sculpted.is-framed-right .ed-hero-media {
+    left: 0;
+  }
+  .ed-hero-sculpted.is-framed-right .ed-hero-veil {
+    background: linear-gradient(
+      100deg,
+      rgba(22, 11, 6, 0.92) 0%,
+      rgba(27, 14, 8, 0.78) 52%,
+      rgba(27, 14, 8, 0.34) 100%
+    );
+  }
+  .ed-hero-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .ed-pillar-item:nth-child(2) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .ed-hero-media img {
+    object-position: var(--hero-pos-mobile, var(--hero-pos, center 25%));
+  }
+  .ed-hero-sculpted,
+  .ed-hero-shell.has-pillars .ed-hero-sculpted {
+    min-height: 410px;
+  }
+  .ed-hero-inner {
+    padding: 52px 20px 84px;
+  }
+  .ed-hero-wave {
+    height: 42px;
+  }
+  .ed-hero-pillars-wrap {
+    margin-top: -24px;
+    padding: 0 16px;
+  }
+  .ed-hero-pillars {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+    border-radius: 18px;
+  }
+  .ed-pillar-item {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 4px 12px;
+  }
+  .ed-pillar-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .ed-hero-light {
+    padding: 56px 20px 46px;
+  }
+}
